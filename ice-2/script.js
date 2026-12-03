@@ -601,43 +601,10 @@ window.selectGame = function(gameId) {
 
   const illustImg = document.getElementById("play-game-illust");
   illustImg.src = selected.image;
-
-  renderGameTool(selected);
-  
   
 
   window.showScreen("screen-play");
 };
-
-
-  } else if (game.toolType === "secret") {
-    container.innerHTML += `
-      <div id="secret-result" class="roulette-display">🙈 隠れています</div>
-      <button class="btn-tool" onclick="drawSecretItem()">👁️ 新しいお題を引いて見る</button>
-      <button class="btn-tool-sub" onclick="hideSecretItem()">🙈 隠して次の人へ渡す</button>
-    `;
-  } else if (game.toolType === "wolf") {
-    container.innerHTML += `
-      <div>
-        <button class="btn-tool-sub" onclick="setupWolf(3)">3人で遊ぶ</button>
-        <button class="btn-tool-sub" onclick="setupWolf(4)">4人で遊ぶ</button>
-        <button class="btn-tool-sub" onclick="setupWolf(5)">5人で遊ぶ</button>
-      </div>
-      <div id="wolf-area"></div>
-    `;
-  } else if (game.toolType === "quiz") {
-    container.innerHTML += `
-      <div id="quiz-problem-text" style="text-align:left; font-size:0.9rem; line-height:1.5; margin-bottom:8px;"></div>
-      <div id="quiz-answer-text" class="quiz-answer" style="display:none;"></div>
-      <button class="btn-tool-sub" onclick="toggleQuizAnswer()">💡 真相（答え）を見る / 隠す</button>
-      <button class="btn-tool-sub" onclick="nextTurtleQuiz()">🔄 別の問題にする</button>
-    `;
-    currentTurtleIndex = 0;
-    showTurtleQuiz();
-  }
-}
-
-
 
 window.drawSecretItem = function() {
   const items = currentGame.items;
