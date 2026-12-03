@@ -320,9 +320,6 @@ let scoreData = { R: { total: 0, count: 0 }, E: { total: 0, count: 0 }, M: { tot
 let currentResultCode = "FQP";
 let currentRuleText = "";
 let currentGame = null;
-let timerInterval = null;
-let defaultSeconds = 60;
-let remainingSeconds = 60;
 let wolfRoles = [];
 let currentTurtleIndex = 0;
 
@@ -607,23 +604,12 @@ window.selectGame = function(gameId) {
 
   renderGameTool(selected);
   
-  window.stopTimer();
-  defaultSeconds = 60;
-  remainingSeconds = 60;
-  updateTimerDisplay();
+  
 
   window.showScreen("screen-play");
 };
 
-function renderGameTool(game) {
-  const container = document.getElementById("tool-container");
-  container.innerHTML = `<p class="tool-title">${game.toolTitle}</p>`;
 
-  if (game.toolType === "roulette" || game.toolType === "punishment") {
-    container.innerHTML += `
-      <div id="roulette-result" class="roulette-display">ボタンを押してお題を引こう！</div>
-      <button class="btn-tool" onclick="spinRoulette()">🎲 ルーレットを回す！</button>
-    `;
   } else if (game.toolType === "secret") {
     container.innerHTML += `
       <div id="secret-result" class="roulette-display">🙈 隠れています</div>
@@ -651,25 +637,7 @@ function renderGameTool(game) {
   }
 }
 
-window.spinRoulette = function() {
-  const items = currentGame.items;
-  const display = document.getElementById("roulette-result");
-  display.classList.remove("pop-anim");
 
-  let count = 0;
-  const interval = setInterval(() => {
-    const tempItem = items[Math.floor(Math.random() * items.length)];
-    display.innerText = tempItem;
-    count++;
-    if (count >= 8) {
-      clearInterval(interval);
-      const finalItem = items[Math.floor(Math.random() * items.length)];
-      display.innerText = finalItem;
-      void display.offsetWidth;
-      display.classList.add("pop-anim");
-    }
-  }, 50);
-};
 
 window.drawSecretItem = function() {
   const items = currentGame.items;
@@ -723,65 +691,7 @@ window.nextTurtleQuiz = function() {
   showTurtleQuiz();
 };
 
-// カスタムタイマー機能
-window.adjustTimer = function(deltaSeconds) {
-  if (timerInterval === null) {
-    const nextSeconds = remainingSeconds + deltaSeconds;
-    if (nextSeconds >= 60 && nextSeconds <= 3600) {
-      remainingSeconds = nextSeconds;
-      defaultSeconds = nextSeconds;
-      updateTimerDisplay();
-    }
-  } else {
-    if (remainingSeconds + deltaSeconds > 0 && remainingSeconds + deltaSeconds <= 3600) {
-      remainingSeconds += deltaSeconds;
-      updateTimerDisplay();
-    }
-  }
-};
 
-window.startTimer = function() {
-  if (timerInterval !== null) return;
-
-  if (remainingSeconds <= 0) {
-    remainingSeconds = defaultSeconds;
-    updateTimerDisplay();
-  }
-
-  timerInterval = setInterval(() => {
-    remainingSeconds--;
-    updateTimerDisplay();
-
-    if (remainingSeconds <= 0) {
-      window.stopTimer();
-      document.getElementById("timer-display").innerText = "終了！";
-      if ("speechSynthesis" in window) {
-        const uttr = new SpeechSynthesisUtterance("時間終了です！");
-        uttr.lang = "ja-JP";
-        window.speechSynthesis.speak(uttr);
-      }
-    }
-  }, 1000);
-};
-
-window.stopTimer = function() {
-  if (timerInterval) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-};
-
-window.resetTimer = function() {
-  window.stopTimer();
-  remainingSeconds = defaultSeconds;
-  updateTimerDisplay();
-};
-
-function updateTimerDisplay() {
-  const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
-  const secs = String(remainingSeconds % 60).padStart(2, "0");
-  document.getElementById("timer-display").innerText = `${mins}:${secs}`;
-}
 
 window.speakRule = function() {
   if ("speechSynthesis" in window) {
@@ -800,7 +710,7 @@ window.finishGame = function() {
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
-  window.stopTimer();
+  
   const resultData = mbtiResults[currentResultCode];
   document.getElementById("finish-type-name").innerText = `${currentResultCode}型：${resultData.name}`;
 
@@ -820,11 +730,7 @@ window.resetApp = function() {
       unsubscribeRoom();
       unsubscribeRoom = null;
     }
-    if (typeof window.stopTimer === "function") {
-      window.stopTimer();
-    } else if (typeof stopTimer === "function") {
-      stopTimer();
-    }
+    
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
