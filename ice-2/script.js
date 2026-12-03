@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebas
 import { getFirestore, doc, setDoc, getDoc, updateDoc, arrayUnion, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 // ==========================================
-// Firebaseの設定（ご友人の設定値を引き継ぎ）
+// Firebaseの設定
 // ==========================================
 const firebaseConfig = {
   apiKey: "AIzaSyA2vGpLJ2HlSbgf58N6qdNGvu1C0AQzCm0",
@@ -234,10 +234,12 @@ const games = [
   }
 ];
 
-// 3. MBTI風診断データ（ポジティブ特化版・全8タイプ）
+// 3. MBTI風診断データ（ポジティブ特化版・全8タイプ＋イラストパス）
 const mbtiResults = {
   "FQP": {
     name: "💎 まだ見ぬ原石たちの集い",
+    emoji: "💎",
+    image: "images/mbti-FQP.png",
     purposeId: "know",
     purposeName: "① メンバーについて知りたい",
     feature: "お互いをよく知らず、少し探り合っていて無言になりがち。しかし裏を返せば『誰がどんな才能を秘めているか分からない』伸びしろ無限大の状態です！",
@@ -245,6 +247,8 @@ const mbtiResults = {
   },
   "FQR": {
     name: "🧠 秘めたる天才ハッカー集団",
+    emoji: "🧠",
+    image: "images/mbti-FQR.png",
     purposeId: "speak",
     purposeName: "② 発言しやすくしたい",
     feature: "頭の回転は早くワークへの意識も高いのに、初対面で気を遣って様子見をしている状態。内に秘めたアイデアの質はピカイチです！",
@@ -252,6 +256,8 @@ const mbtiResults = {
   },
   "FAP": {
     name: "🎪 陽キャな即席サーカス団",
+    emoji: "🎪",
+    image: "images/mbti-FAP.png",
     purposeId: "bond",
     purposeName: "③ もっと仲を深めたい",
     feature: "初対面なのにノリが良く、コミュニケーション能力が非常に高いグループ！ただ、楽しすぎてワークの本題からは少し遠ざかっているかも？",
@@ -259,6 +265,8 @@ const mbtiResults = {
   },
   "FAR": {
     name: "👔 敏腕フリーランスのドリームチーム",
+    emoji: "👔",
+    image: "images/mbti-FAR.png",
     purposeId: "know",
     purposeName: "① メンバーについて知りたい",
     feature: "初対面でもすぐに的確な議論ができる即戦力集団！目的意識が高く、すぐにでも素晴らしい成果を出せるエリートたちです。",
@@ -266,6 +274,8 @@ const mbtiResults = {
   },
   "KQP": {
     name: "♨️ 安心と信頼の老舗旅館",
+    emoji: "♨️",
+    image: "images/mbti-KQP.png",
     purposeId: "tension",
     purposeName: "④ テンションを上げたい",
     feature: "既にお互いを知っていて居心地が良い反面、完全にリラックスモードに入っていてエンジンがかかっていません。この『安心感』は最高の土台です！",
@@ -273,6 +283,8 @@ const mbtiResults = {
   },
   "KQR": {
     name: "🕊️ 優しき平和主義者ギルド",
+    emoji: "🕊️",
+    image: "images/mbti-KQR.png",
     purposeId: "speak",
     purposeName: "② 発言しやすくしたい",
     feature: "目的意識は揃っているのに、『誰かの意見を否定したくない』『失敗したくない』という優しさから、少し場が硬くなっています。",
@@ -280,6 +292,8 @@ const mbtiResults = {
   },
   "KAP": {
     name: "🚀 仲良しアイデア暴走族",
+    emoji: "🚀",
+    image: "images/mbti-KAP.png",
     purposeId: "warmup",
     purposeName: "⑤ 頭の準備体操をしたい",
     feature: "仲が良く発言も活発ですが、楽しすぎて目的意識がバラバラになり、話が脱線しやすい傾向があります。",
@@ -287,6 +301,8 @@ const mbtiResults = {
   },
   "KAR": {
     name: "👑 完全無欠の勇者パーティー",
+    emoji: "👑",
+    image: "images/mbti-KAR.png",
     purposeId: "warmup",
     purposeName: "⑤ 頭の準備体操をしたい",
     feature: "仲良し！活発！頭も冴えている！グループワークを成功させるための全ての条件が最初から揃った、奇跡のチームです。",
@@ -357,7 +373,6 @@ window.createRoom = async function() {
     document.getElementById("display-room-id").innerText = roomId;
     document.getElementById("counter-text").innerText = `0人 / ${count}人 が回答完了`;
     
-    // ホスト自身も回答できるようにボタンを表示
     document.getElementById("btn-go-quiz").style.display = "block";
     document.getElementById("already-submitted-msg").style.display = "none";
 
@@ -395,15 +410,14 @@ window.joinRoom = async function() {
     document.getElementById("display-room-id").innerText = roomId;
     document.getElementById("counter-text").innerText = `${data.answers.length}人 / ${data.totalMembers}人 が回答完了`;
 
-    // ホストが設定した質問数（3問/5問/10問）をセット
     const qCount = data.questionCount || 5;
     activeQuestions = questionSets[qCount] || questionSets[5];
 
     startListeningRoom(roomId);
 
-    // すでに診断が完了しているルームに入った場合は直接ゲーム提案へ
+    // すでに診断が完了しているルームに入った場合は直接診断結果画面へ
     if (data.status === "ready" && data.resultCode) {
-      applyGroupResultAndShowGames(data.resultCode);
+      applyGroupResultAndShowResult(data.resultCode);
     } else {
       startQuizSession();
     }
@@ -459,7 +473,6 @@ async function submitMyAnswersToFirebase() {
   document.getElementById("btn-go-quiz").style.display = "none";
   document.getElementById("already-submitted-msg").style.display = "block";
 
-  // まずは待機画面へ移動
   window.showScreen("screen-wait");
 
   try {
@@ -517,25 +530,42 @@ function startListeningRoom(roomId) {
       });
     }
 
-    // 集計が完了したら、待機中・回答中のメンバー全員をゲーム提案画面へ自動遷移させる
+    // ★集計が完了したら、ゲーム選択の前に「MBTI風診断結果画面」へ遷移させる
     if (data.status === "ready" && data.resultCode) {
       const activeScreen = document.querySelector(".screen.active");
       if (activeScreen && (activeScreen.id === "screen-wait" || activeScreen.id === "screen-quiz")) {
-        applyGroupResultAndShowGames(data.resultCode);
+        applyGroupResultAndShowResult(data.resultCode);
       }
     }
   });
 }
 
-// 集計されたグループタイプをもとにゲーム提案画面を表示
-function applyGroupResultAndShowGames(code) {
+// 集計されたグループタイプをもとに「MBTI風診断結果画面」を表示する
+function applyGroupResultAndShowResult(code) {
   currentResultCode = mbtiResults[code] ? code : "FQP";
   const resultData = mbtiResults[currentResultCode];
 
+  document.getElementById("result-code").innerText = `${currentResultCode} 型`;
+  document.getElementById("result-name").innerText = resultData.name;
+  document.getElementById("result-feature").innerText = resultData.feature;
+  document.getElementById("result-advice").innerText = resultData.advice;
+
+  // タイプ別イラストをセット
+  const resultImg = document.getElementById("result-mbti-illust");
+  const resultFallback = document.getElementById("result-mbti-fallback");
+  resultFallback.innerText = resultData.emoji;
+  resultImg.src = resultData.image;
+
+  window.showScreen("screen-result");
+}
+
+// ★診断結果画面の「おすすめのゲームを見る！」ボタンを押した時
+window.goToGamesFromResult = function() {
+  const resultData = mbtiResults[currentResultCode];
   document.getElementById("recommended-purpose").innerText = resultData.purposeName;
   window.renderSuggestedGames();
   window.showScreen("screen-games");
-}
+};
 
 // ==========================================
 // 2. ゲーム提案・プレイ・お助けツール・タイマー
@@ -763,7 +793,7 @@ window.speakRule = function() {
 };
 
 // ==========================================
-// 3. ゲーム終了後：MBTI風診断結果の表示
+// 3. ゲーム終了後：アイスブレイク完了画面の表示
 // ==========================================
 
 window.finishGame = function() {
@@ -772,22 +802,47 @@ window.finishGame = function() {
   }
   window.stopTimer();
   const resultData = mbtiResults[currentResultCode];
-  
-  document.getElementById("result-code").innerText = `${currentResultCode} 型`;
-  document.getElementById("result-name").innerText = resultData.name;
-  document.getElementById("result-feature").innerText = resultData.feature;
-  document.getElementById("result-advice").innerText = resultData.advice;
+  document.getElementById("finish-type-name").innerText = `${currentResultCode}型：${resultData.name}`;
 
-  window.showScreen("screen-result");
+  // 完了画面にもタイプ別イラストをセット
+  const finishImg = document.getElementById("finish-mbti-illust");
+  const finishFallback = document.getElementById("finish-mbti-fallback");
+  finishFallback.innerText = resultData.emoji;
+  finishImg.src = resultData.image;
+
+  window.showScreen("screen-finish");
 };
 
+// 最初の画面に戻る（エラーが起きても確実に遷移する安全設計）
 window.resetApp = function() {
-  if (unsubscribeRoom) {
-    unsubscribeRoom();
-    unsubscribeRoom = null;
+  try {
+    if (typeof unsubscribeRoom === "function" && unsubscribeRoom) {
+      unsubscribeRoom();
+      unsubscribeRoom = null;
+    }
+    if (typeof window.stopTimer === "function") {
+      window.stopTimer();
+    } else if (typeof stopTimer === "function") {
+      stopTimer();
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    currentRoomId = null;
+    hasSubmitted = false;
+
+    // 参加用ルームIDの入力欄をクリア
+    const joinInput = document.getElementById("join-room-id");
+    if (joinInput) joinInput.value = "";
+  } catch (e) {
+    console.error("リセット処理中のエラー:", e);
+  } finally {
+    // 途中の処理に関わらず、必ず最初の画面（screen-home）を表示する
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    const homeScreen = document.getElementById("screen-home");
+    if (homeScreen) {
+      homeScreen.classList.add("active");
+    }
+    window.scrollTo(0, 0);
   }
-  window.stopTimer();
-  currentRoomId = null;
-  hasSubmitted = false;
-  window.showScreen("screen-home");
 };

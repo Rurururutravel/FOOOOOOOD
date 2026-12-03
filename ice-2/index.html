@@ -71,7 +71,7 @@
         <div class="room-id-tag" id="display-room-id">----</div>
       </div>
 
-      <p class="wait-desc">全員の回答が集まると、自動的に<br>おすすめのゲームが提案されます！</p>
+      <p class="wait-desc">全員の回答が集まると、自動的に<br>グループの診断結果が表示されます！</p>
       
       <div class="counter-box">
         <p id="counter-text">0人 / 3人 が回答完了</p>
@@ -83,7 +83,7 @@
         <p id="already-submitted-msg" class="submitted-msg" style="display: none;">✅ あなたの回答は送信済みです！<br>他のメンバーの完了をお待ちください。</p>
       </div>
 
-      <button class="btn-back-link" style="margin-top: auto;" onclick="resetApp()">← 最初に戻る</button>
+      <button class="btn-back-link" style="margin-top: auto;" onclick="if(window.resetApp){resetApp();}else{location.reload();}">← 最初に戻る</button>
     </section>
 
     <!-- 画面3：事前質問画面（1問ずつ回答） -->
@@ -103,18 +103,45 @@
       </div>
     </section>
 
-    <!-- 画面4：ゲーム提案画面 -->
+    <!-- ★画面4：MBTI風診断結果画面（ゲーム選択の前に表示！） -->
+    <section id="screen-result" class="screen">
+      <p class="step-badge">集計完了！グループの診断結果</p>
+      <div class="result-card">
+        <span class="result-ribbon">DIAGNOSIS RESULT</span>
+        <p class="mbti-code" id="result-code">FQP型</p>
+        
+        <!-- 8タイプ別の専用イラスト枠 -->
+        <div class="mbti-illust-box">
+          <img id="result-mbti-illust" src="" alt="タイプイラスト" class="mbti-custom-illust"
+               onload="this.style.display='block'; document.getElementById('result-mbti-fallback').style.display='none';"
+               onerror="this.style.display='none'; document.getElementById('result-mbti-fallback').style.display='block';">
+          <span id="result-mbti-fallback" class="mbti-fallback-emoji">💎</span>
+        </div>
+
+        <h2 id="result-name">💎 まだ見ぬ原石たちの集い</h2>
+        <div class="result-detail">
+          <h4>【グループの特徴】</h4>
+          <p id="result-feature">特徴テキスト</p>
+          <h4>【アイスブレイクのアドバイス】</h4>
+          <p id="result-advice">アドバイステキスト</p>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="goToGamesFromResult()">🎮 おすすめのゲームを見る！</button>
+    </section>
+
+    <!-- ★画面5：ゲーム提案画面 -->
     <section id="screen-games" class="screen">
-      <p class="step-badge">集計完了！グループにおすすめの目的</p>
+      <p class="step-badge">診断結果から導かれたおすすめ目的</p>
       <h2 id="recommended-purpose">① メンバーについて知りたい</h2>
       <p class="sub-text">おすすめのゲームを1つ選んで遊ぼう！</p>
       <div id="game-cards-container" class="card-list">
         <!-- JavaScriptでここにゲームカードが自動生成されます -->
       </div>
       <button class="btn-secondary" onclick="renderSuggestedGames()">🔄 別のゲーム候補を見る</button>
+      <button class="btn-back-link" style="margin-top: 8px;" onclick="showScreen('screen-result')">← 診断結果を見直す</button>
     </section>
 
-    <!-- 画面5：ゲームプレイ画面 -->
+    <!-- ★画面6：ゲームプレイ画面 -->
     <section id="screen-play" class="screen">
       <p class="step-badge">ゲームスタート！</p>
       
@@ -157,26 +184,36 @@
 
       <!-- 6. 画面下部のゲーム終了ボタンエリア -->
       <div class="play-footer">
-        <button class="btn-primary" onclick="finishGame()">🎉 ゲーム終了！診断結果を見る</button>
+        <button class="btn-primary" onclick="finishGame()">🎉 ゲーム終了！本題へ進む</button>
         <button class="btn-back-link" onclick="showScreen('screen-games')">← 別のゲームを選び直す</button>
       </div>
     </section>
 
-    <!-- 画面6：アイスブレイク後のMBTI風診断結果画面 -->
-    <section id="screen-result" class="screen">
-      <p class="step-badge">お疲れ様でした！グループの診断結果</p>
-      <div class="result-card">
-        <span class="result-ribbon">DIAGNOSIS RESULT</span>
-        <p class="mbti-code" id="result-code">FQP型</p>
-        <h2 id="result-name">💎 まだ見ぬ原石たちの集い</h2>
-        <div class="result-detail">
-          <h4>【グループの特徴】</h4>
-          <p id="result-feature">特徴テキスト</p>
-          <h4>【本題に向けたアドバイス】</h4>
-          <p id="result-advice">アドバイステキスト</p>
-        </div>
+    <!-- ★画面7：アイスブレイク完了画面 -->
+    <section id="screen-finish" class="screen">
+      <p class="step-badge">アイスブレイク完了！</p>
+      
+      <!-- 完了画面にも診断された8タイプ別のイラストを表示 -->
+      <div class="finish-illust-box">
+        <img id="finish-mbti-illust" src="" alt="タイプイラスト" class="mbti-custom-illust"
+             onload="this.style.display='block'; document.getElementById('finish-mbti-fallback').style.display='none';"
+             onerror="this.style.display='none'; document.getElementById('finish-mbti-fallback').style.display='block';">
+        <span id="finish-mbti-fallback" class="mbti-fallback-emoji">💎</span>
       </div>
-      <button class="btn-primary" onclick="resetApp()">本題のグループワークへ進む！</button>
+
+      <h2>お疲れ様でした！<br>準備はバッチリです！</h2>
+      <div class="finish-card">
+        <p class="finish-type-badge" id="finish-type-name">💎 まだ見ぬ原石たちの集い</p>
+        <p class="finish-message">
+          いい雰囲気になりましたね！<br>
+          この調子で、お互いの意見を楽しみながら<br>
+          グループワークの本題を進めましょう！
+        </p>
+      </div>
+      <div class="play-footer">
+        <button class="btn-primary" onclick="if(window.resetApp){resetApp();}else{location.reload();}">🏠 最初の画面に戻る</button>
+        <button class="btn-back-link" onclick="showScreen('screen-games')">← もう1ゲーム遊ぶ</button>
+      </div>
     </section>
 
   </div>
