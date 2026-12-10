@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "kotatsu-talk",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
