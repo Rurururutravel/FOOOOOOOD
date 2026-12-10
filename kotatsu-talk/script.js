@@ -205,15 +205,9 @@ const games = [
     image: "images/game-5.png",
     categories: ["know", "warmup"],
     time: "10分",
-    rule: "2択の質問を出し合い、自分のタイプやグループワークで得意な役割（アイデア出し・まとめ役など）をお互いに共有しましょう。",
-    toolType: "roulette",
-    toolTitle: "価値観2択ルーレット",
-    items: [
-      "質問：旅行に行くなら「綿密に計画派」or「行き当たりばったり派」？",
-      "質問：作業するなら「先に全部終わらせる派」or「締切ギリギリ派」？",
-      "質問：議論では「アイデアを出す派」or「意見をまとめる派」？",
-      "質問：休日は「外に出かけたい派」or「家でゆっくり派」？"
-    ]
+    rule: "1つのスマホを順番に回し、各自名前を入れて身近な3問の2択に答えます（結果はまだ秘密！）。全員の回答が終わったら一斉に結果を発表し、個々のトリセツとグループ全体のレーダーチャートを見ながら話し合いましょう。",
+    toolType: "personality",
+    toolTitle: "身近なMBTI風・グループ性格診断"
   },
   {
     id: 6,
@@ -351,16 +345,30 @@ const games = [
     image: "images/game-8.png",
     categories: ["speak", "bond"],
     time: "10分",
-    rule: "最初の人だけがお題を見て「絵」を描き、次の人は絵を見て「文字」を書き、さらに次の人が「絵」を描く…と順番に伝言していきましょう。",
-    toolType: "roulette",
-    toolTitle: "お絵かきお題ルーレット",
+    rule: "グループの中に1人だけ「人狼（裏切り者）」が紛れ込んでいます（最後の回答者は必ず市民です）。1人目はお題を見て「絵」を描き、次の人は絵を見て「文字」を書き…と順番に伝言します。最後の人がお題を当てたら市民の即勝利！外れた場合は、伝言をねじ曲げた人狼を全員で推理し、見破れば市民の逆転勝利、逃げ切れば人狼の勝利です。",
+    toolType: "draw_wolf",
+    toolTitle: "お絵かき伝言ゲーム（人狼モード）進行ツール",
     items: [
-      "お題：自転車に乗るパンダ",
-      "お題：スマホをいじる宇宙人",
-      "お題：ラーメンを食べるライオン",
-      "お題：空を飛ぶ冷蔵庫",
-      "お題：ギターを弾くゴリラ",
-      "お題：スキーをするペンギン"
+      "りんご",
+      "おにぎり",
+      "たこ焼き",
+      "ソフトクリーム",
+      "ハンバーガー",
+      "ラーメン",
+      "目玉焼き",
+      "うさぎ",
+      "パンダ",
+      "ペンギン",
+      "ゾウ",
+      "タコ",
+      "カエル",
+      "雪だるま",
+      "サンタクロース",
+      "自転車",
+      "カメラ",
+      "ロボット",
+      "傘",
+      "ギター"
     ]
   },
   {
@@ -373,13 +381,36 @@ const games = [
     toolType: "roulette",
     toolTitle: "ジェスチャーお題ルーレット",
     items: [
-      "お題：ボウリングでストライクを取る人",
-      "お題：熱いラーメンをフーフーして食べる人",
-      "お題：満員電車で耐える人",
-      "お題：ゾンビ",
       "お題：ゴリラ",
-      "お題：サーフィンをする人",
-      "お題：カメラマン"
+      "お題：ペンギン",
+      "お題：カンガルー",
+      "お題：フラミンゴ",
+      "お題：カエル",
+      "お題：ニワトリ",
+      "お題：ゾウ",
+      "お題：サル",
+      "お題：ボウリング",
+      "お題：野球",
+      "お題：サッカー",
+      "お題：テニス",
+      "お題：サーフィン",
+      "お題：スキー",
+      "お題：水泳",
+      "お題：ボクシング",
+      "お題：ゾンビ",
+      "お題：ロボット",
+      "お題：忍者",
+      "お題：カメラマン",
+      "お題：魔法使い",
+      "お題：指揮者",
+      "お題：お相撲さん",
+      "お題：ラーメン",
+      "お題：歯磨き",
+      "お題：寝坊",
+      "お題：自撮り",
+      "お題：縄跳び",
+      "お題：魚釣り",
+      "お題：ピアノを弾く"
     ]
   },
   {
@@ -406,7 +437,31 @@ const games = [
       { citizen: "マクドナルド", wolf: "ケンタッキー" },
       { citizen: "LINE", wolf: "Instagram" },
       { citizen: "夏休み", wolf: "春休み" },
-      { citizen: "たけのこの里", wolf: "きのこの山" }
+      { citizen: "たけのこの里", wolf: "きのこの山" },
+      { citizen: "カレー", wolf: "シチュー" },
+      { citizen: "コーヒー", wolf: "紅茶" },
+      { citizen: "アイスクリーム", wolf: "かき氷" },
+      { citizen: "お好み焼き", wolf: "たこ焼き" },
+      { citizen: "寿司", wolf: "刺身" },
+      { citizen: "焼肉", wolf: "ステーキ" },
+      { citizen: "ポカリスエット", wolf: "アクエリアス" },
+      { citizen: "餃子", wolf: "シュウマイ" },
+      { citizen: "スターバックス", wolf: "コメダ珈琲店" },
+      { citizen: "セブン-イレブン", wolf: "ファミリーマート" },
+      { citizen: "YouTube", wolf: "Netflix" },
+      { citizen: "Nintendo Switch", wolf: "PlayStation" },
+      { citizen: "カラオケ", wolf: "ボウリング" },
+      { citizen: "温泉", wolf: "銭湯" },
+      { citizen: "犬", wolf: "猫" },
+      { citizen: "イルカ", wolf: "サメ" },
+      { citizen: "動物園", wolf: "水族館" },
+      { citizen: "海", wolf: "プール" },
+      { citizen: "スキー", wolf: "スノーボード" },
+      { citizen: "花火大会", wolf: "夏祭り" },
+      { citizen: "シャーペン", wolf: "ボールペン" },
+      { citizen: "メガネ", wolf: "コンタクトレンズ" },
+      { citizen: "エレベーター", wolf: "エスカレーター" },
+      { citizen: "自転車", wolf: "バイク" }
     ]
   },
   {
@@ -447,10 +502,28 @@ const games = [
       "お題：赤いもの",
       "お題：コンビニで買えるもの",
       "お題：都道府県",
-      "お題：漢字一文字の動物",
       "お題：学校の教室にあるもの",
       "お題：丸いもの",
-      "お題：カタカナ3文字の言葉"
+      "お題：お寿司のネタ",
+      "お題：おにぎりの具",
+      "お題：ラーメンの種類・トッピング",
+      "お題：お菓子の商品名",
+      "お題：果物",
+      "お題：ファストフード・カフェチェーン店",
+      "お題：鍋の種類・具材",
+      "お題：焼肉の部位・メニュー",
+      "お題：ジブリ・アニメのタイトル",
+      "お題：ディズニー・USJのキャラクターやアトラクション",
+      "お題：スポーツの種目",
+      "お題：楽器の名前",
+      "お題：スマホに入っている定番アプリ",
+      "お題：旅行に持っていくもの",
+      "お題：お祭りの屋台にあるもの",
+      "お題：冷蔵庫に入っているもの",
+      "お題：動物園・水族館にいる生き物",
+      "お題：世界の国名",
+      "お題：夏といえば思い浮かぶもの",
+      "お題：冬といえば思い浮かぶもの"
     ]
   },
   {
@@ -468,7 +541,31 @@ const games = [
       "スタート単語：「スマホ」",
       "スタート単語：「夏休み」",
       "スタート単語：「コンビニ」",
-      "スタート単語：「東京」"
+      "スタート単語：「東京」",
+      "スタート単語：「りんご」",
+      "スタート単語：「カレー」",
+      "スタート単語：「ラーメン」",
+      "スタート単語：「コーヒー」",
+      "スタート単語：「チョコレート」",
+      "スタート単語：「おにぎり」",
+      "スタート単語：「アイスクリーム」",
+      "スタート単語：「海」",
+      "スタート単語：「桜」",
+      "スタート単語：「雪」",
+      "スタート単語：「太陽」",
+      "スタート単語：「虹」",
+      "スタート単語：「花火」",
+      "スタート単語：「学校」",
+      "スタート単語：「電車」",
+      "スタート単語：「図書館」",
+      "スタート単語：「アルバイト」",
+      "スタート単語：「時計」",
+      "スタート単語：「傘」",
+      "スタート単語：「パンダ」",
+      "スタート単語：「犬」",
+      "スタート単語：「ディズニー」",
+      "スタート単語：「カラオケ」",
+      "スタート単語：「温泉」"
     ]
   }
 ];
@@ -544,6 +641,62 @@ const mbtiResults = {
 };
 
 // ==========================================
+// 性格診断ゲーム用データ（身近な3問＆全8タイプ）
+// ==========================================
+const personalityQuestions = [
+  {
+    text: "旅行や遊びに行くときはどっち派？",
+    optA: { code: "P", label: "A：スケジュールやお店を事前にしっかり計画したい" },
+    optB: { code: "F", label: "B：大まかに決めて、当日の気分やノリで動きたい" }
+  },
+  {
+    text: "グループで話し合うときはどっち派？",
+    optA: { code: "I", label: "A：「こんなのどう？」と自由にアイデアや話題を広げたい" },
+    optB: { code: "M", label: "B：みんなの意見を整理したり、結論をまとめたりしたい" }
+  },
+  {
+    text: "休日のリフレッシュ方法はどっち派？",
+    optA: { code: "O", label: "A：外に出かけたり、誰かと会って話したりすると元気になる" },
+    optB: { code: "H", label: "B：家でゆっくり過ごしたり、1人の時間を持ったりすると元気になる" }
+  }
+];
+
+const personalityTypes = {
+  "PIO": {
+    name: "お祭りプロデューサー",
+    desc: "企画力と行動力の塊！楽しいアイデアを形にするのが得意で、場の空気を一気に明るくするムードメーカーです。"
+  },
+  "PIH": {
+    name: "マイペースな発明家",
+    desc: "しっかり計画を立てつつ、独自の面白い発想を秘めているタイプ。1人で考える時間を少し与えると神アイデアが出ます。"
+  },
+  "PMO": {
+    name: "頼れる学級委員長タイプ",
+    desc: "計画通りに進める推進力と、みんなをまとめる力を持つリーダー気質。進行に迷ったときはこの人に相談すると安心です。"
+  },
+  "PMH": {
+    name: "堅実な参謀・書記マスター",
+    desc: "冷静に全体を見渡し、議論の抜け漏れに気づける縁の下の力持ち。細かい作業や意見の整理を任せるとピカイチです。"
+  },
+  "FIO": {
+    name: "自由奔放なアイデアマン",
+    desc: "思いつきとノリの良さで新しい風を吹かせる天才肌。ルールに縛られず自由に発言してもらうと本領発揮します。"
+  },
+  "FIH": {
+    name: "ふんわり癒やし系クリエイター",
+    desc: "穏やかな空気感と独特なセンスの持ち主。急かされずにリラックスした雰囲気だと、ユニークな視点を出してくれます。"
+  },
+  "FMO": {
+    name: "愛され調整役・潤滑油",
+    desc: "どんな意見も柔軟に受け止め、みんなの仲を取り持つコミュニケーション上手。グループに1人いると絶対に揉めません。"
+  },
+  "FMH": {
+    name: "おおらかな聞き上手さん",
+    desc: "人の話をじっくり聞き、要点を優しく受け止めてくれる安心感の塊。実は鋭い観察眼を持っているので意見を振ると◎。"
+  }
+};
+
+// ==========================================
 // アプリ状態管理変数
 // ==========================================
 let currentRoomId = null;
@@ -565,6 +718,15 @@ let remainingRouletteItems = [];
 let lastRouletteItem = null;
 let remainingSecretItems = [];
 let lastSecretItem = null;
+let personalityMembers = [];
+let currentPersName = "";
+let currentPersStep = 0;
+let currentPersAnswers = [];
+let drawWolfCount = 4;
+let drawWolfIndex = -1;
+let drawWolfTopic = "";
+let remainingDrawTopics = [];
+let lastDrawTopic = null;
 
 // 画面ごとのパステルカラーテーマ対応表
 const screenThemes = {
@@ -593,7 +755,6 @@ window.setLayoutMode = function(mode) {
   }
 };
 
-// 初期アクセス時の画面幅に合わせてデフォルトレイアウトを自動設定
 window.addEventListener("DOMContentLoaded", () => {
   const initialMode = window.innerWidth < 768 ? "mobile" : "pc";
   window.setLayoutMode(initialMode);
@@ -617,7 +778,6 @@ window.showScreen = function(screenId) {
 // 4. ルーム作成・参加・3段階遷移ロジック
 // ==========================================
 
-// ホスト：ルームを作成する
 window.createRoom = async function() {
   const roomName = document.getElementById("room-name").value.trim();
   const count = parseInt(document.getElementById("member-count").value, 10);
@@ -638,7 +798,6 @@ window.createRoom = async function() {
   hasSubmitted = false;
   activeQuestions = questionSets[qCount] || questionSets[5];
 
-  // 1人設定の場合は入室待ちをスキップしてすぐ質問開始
   const initialStatus = count === 1 ? "answering" : "recruiting";
 
   try {
@@ -666,7 +825,6 @@ window.createRoom = async function() {
   }
 };
 
-// 参加者：ルームに参加する
 window.joinRoom = async function() {
   const roomId = document.getElementById("join-room-id").value.trim().toUpperCase();
   if (!roomId) {
@@ -688,7 +846,6 @@ window.joinRoom = async function() {
     isHost = false;
     hasSubmitted = false;
 
-    // すでに診断が完了している場合は参加者向け完了画面へ
     if (data.status === "ready") {
       window.showScreen("screen-guest-done");
       return;
@@ -700,7 +857,6 @@ window.joinRoom = async function() {
     const nextJoinedCount = (data.joinedCount || 1) + 1;
     const isAllJoined = nextJoinedCount >= data.totalMembers;
 
-    // 入室人数をカウントアップ（全員揃ったらステータスを answering に変更）
     const updates = {
       joinedCount: increment(1)
     };
@@ -723,7 +879,6 @@ window.joinRoom = async function() {
   }
 };
 
-// 待機画面の表示更新：フェーズ1（入室待ち：ルームコード維持）
 function renderWaitPhase1(roomName, roomId, joinedCount, totalMembers) {
   document.getElementById("wait-step-badge").innerText = "ステップ 1 / メンバーの入室待ち";
   document.getElementById("wait-room-name").innerText = `ルーム：${roomName}`;
@@ -747,7 +902,6 @@ function renderWaitPhase1(roomName, roomId, joinedCount, totalMembers) {
   }
 }
 
-// 待機画面の表示更新：フェーズ3（全員の質問回答待ち）
 function renderWaitPhase3(roomName, answeredCount, totalMembers) {
   document.getElementById("wait-step-badge").innerText = "ステップ 2 / 全員の回答待ち";
   document.getElementById("wait-room-name").innerText = `ルーム：${roomName}`;
@@ -770,7 +924,6 @@ function renderWaitPhase3(roomName, answeredCount, totalMembers) {
   }
 }
 
-// ホスト補助：現在の入室人数で強制的に質問を開始する
 window.forceStartQuiz = async function() {
   if (!isHost || !currentRoomId) return;
   try {
@@ -788,7 +941,6 @@ window.forceStartQuiz = async function() {
   }
 };
 
-// ホスト補助：回答済みの人数で強制的に結果を集計する
 window.forceFinishDiagnosis = async function() {
   if (!isHost || !currentRoomId) return;
   try {
@@ -811,7 +963,6 @@ window.forceFinishDiagnosis = async function() {
   }
 };
 
-// 質問セッションの初期化・開始
 function startQuizSession() {
   currentQuestionIndex = 0;
   scoreData = { R: { total: 0, count: 0 }, E: { total: 0, count: 0 }, M: { total: 0, count: 0 } };
@@ -828,7 +979,6 @@ function updateQuizScreen() {
   document.getElementById("progress-bar-fill").style.width = `${percent}%`;
 }
 
-// 1問ずつ回答（1〜4ポイント）
 window.answerQuiz = function(point) {
   const axis = activeQuestions[currentQuestionIndex].axis;
   scoreData[axis].total += point;
@@ -842,7 +992,6 @@ window.answerQuiz = function(point) {
   }
 };
 
-// 全問回答後、スコアをFirebaseへ送信してフェーズ3待機画面へ
 async function submitMyAnswersToFirebase() {
   const myAvgR = scoreData.R.total / scoreData.R.count;
   const myAvgE = scoreData.E.total / scoreData.E.count;
@@ -868,7 +1017,6 @@ async function submitMyAnswersToFirebase() {
   }
 }
 
-// 平均値から3文字コードを計算
 function calculateGroupCode(answers) {
   let sumR = 0, sumE = 0, sumM = 0;
   answers.forEach(ans => {
@@ -883,7 +1031,6 @@ function calculateGroupCode(answers) {
   return rCode + eCode + mCode;
 }
 
-// ルーム状態のリアルタイム監視
 function startListeningRoom(roomId) {
   if (unsubscribeRoom) {
     unsubscribeRoom();
@@ -900,23 +1047,19 @@ function startListeningRoom(roomId) {
     const activeScreen = document.querySelector(".screen.active");
     const activeId = activeScreen ? activeScreen.id : "";
 
-    // 1. 入室待ちフェーズのリアルタイム表示更新
     if (data.status === "recruiting" && activeId === "screen-wait") {
       renderWaitPhase1(data.roomName, roomId, joinedCount, totalMembers);
     }
 
-    // 2. 全員が入室完了 → 一斉に質問画面（screen-quiz）へ遷移
     if (data.status === "answering" && !hasSubmitted && activeId === "screen-wait") {
       startQuizSession();
       return;
     }
 
-    // 3. 回答完了待ちフェーズのリアルタイム表示更新
     if (data.status === "answering" && hasSubmitted && activeId === "screen-wait") {
       renderWaitPhase3(data.roomName, answeredCount, totalMembers);
     }
 
-    // 4. 全員の回答が集まったら診断結果を確定
     if (answeredCount >= totalMembers && data.status === "answering") {
       const finalCode = calculateGroupCode(data.answers);
       await updateDoc(roomRef, {
@@ -926,7 +1069,6 @@ function startListeningRoom(roomId) {
       return;
     }
 
-    // 5. 診断結果確定後の分岐（ホストのみ診断結果画面へ／参加者は完了案内画面へ）
     if (data.status === "ready" && data.resultCode) {
       if (activeId === "screen-wait" || activeId === "screen-quiz") {
         if (isHost) {
@@ -939,7 +1081,6 @@ function startListeningRoom(roomId) {
   });
 }
 
-// ホストのみ：MBTI風診断結果画面を表示
 function applyGroupResultAndShowResult(code) {
   currentResultCode = mbtiResults[code] ? code : "FQP";
   const resultData = mbtiResults[currentResultCode];
@@ -1000,6 +1141,8 @@ window.selectGame = function(gameId) {
   lastRouletteItem = null;
   remainingSecretItems = [];
   lastSecretItem = null;
+  remainingDrawTopics = [];
+  lastDrawTopic = null;
 
   document.getElementById("play-game-title").innerText = selected.name;
   document.getElementById("play-game-rule").innerText = selected.rule;
@@ -1016,7 +1159,6 @@ function renderGameTool(game) {
   const container = document.getElementById("tool-container");
   const playGrid = document.getElementById("play-layout-grid");
 
-  // お題や配布ツールが不要なゲームはツール枠自体を非表示にする
   if (!game.toolType || game.toolType === "none") {
     container.style.display = "none";
     container.innerHTML = "";
@@ -1059,7 +1201,6 @@ function renderGameTool(game) {
     `;
     currentTurtleIndex = 0;
     showTurtleQuiz();
-  
   } else if (game.toolType === "haa") {
     container.innerHTML += `
       <div class="haa-setup-bar">
@@ -1078,38 +1219,386 @@ function renderGameTool(game) {
     container.innerHTML += `
       <p class="bingo-list-note">紙の3×3マスに、気になるお題（番号でもOK）を9つ書き入れよう</p>
       <div id="bingo-list-area" class="bingo-topic-grid"></div>
-      <button type="button" class="btn-tool-sub" style="margin-top: 12px;" onclick="renderBingoList(true)">並び順をシャッフルする</button>
     `;
-    renderBingoList(false);
-  
+    renderBingoList();
+  } else if (game.toolType === "personality") {
+    container.innerHTML += `<div id="pers-tool-area"></div>`;
+    initPersonalityGame();
+  } else if (game.toolType === "draw_wolf") {
+    container.innerHTML += `
+      <div class="haa-setup-bar">
+        <span class="haa-setup-label">参加人数：</span>
+        <button type="button" class="btn-tool-sub" onclick="setupDrawWolf(3)">3人</button>
+        <button type="button" class="btn-tool-sub" onclick="setupDrawWolf(4)">4人</button>
+        <button type="button" class="btn-tool-sub" onclick="setupDrawWolf(5)">5人</button>
+        <button type="button" class="btn-tool-sub" onclick="setupDrawWolf(6)">6人</button>
+      </div>
+      <div id="draw-wolf-area"></div>
+    `;
+    setupDrawWolf(4);
+  }
 }
 
+// ==========================================
+// お絵かき伝言ゲーム（人狼モード）専用ロジック
+// ==========================================
+window.setupDrawWolf = function(playerCount) {
+  drawWolfCount = playerCount;
+  const allTopics = currentGame.items;
+
+  if (remainingDrawTopics.length === 0) {
+    remainingDrawTopics = [...allTopics];
+  }
+  let candidates = remainingDrawTopics;
+  if (lastDrawTopic !== null && remainingDrawTopics.length > 1) {
+    candidates = remainingDrawTopics.filter(t => t !== lastDrawTopic);
+  }
+  if (candidates.length === 0) {
+    candidates = remainingDrawTopics;
+  }
+  const chosenTopic = candidates[Math.floor(Math.random() * candidates.length)];
+  const removeIdx = remainingDrawTopics.indexOf(chosenTopic);
+  if (removeIdx !== -1) {
+    remainingDrawTopics.splice(removeIdx, 1);
+  }
+  lastDrawTopic = chosenTopic;
+  drawWolfTopic = chosenTopic;
+
+  // 最後の回答者（index = playerCount - 1）を除いた 0 〜 playerCount - 2 から人狼を1人選出
+  drawWolfIndex = Math.floor(Math.random() * (playerCount - 1));
+
+  let playerButtonsHtml = `<div class="wolf-players">`;
+  for (let i = 0; i < playerCount; i++) {
+    let roleLabel = `${i + 1}人目`;
+    if (i === 0) {
+      roleLabel = `1人目（最初の絵）`;
+    } else if (i === playerCount - 1) {
+      roleLabel = `${i + 1}人目（最後の回答）`;
+    } else {
+      const actionType = i % 2 === 1 ? "文字" : "絵";
+      roleLabel = `${i + 1}人目（${actionType}）`;
+    }
+    playerButtonsHtml += `<button type="button" class="btn-tool-sub" onclick="revealDrawWolf(${i})">${roleLabel}</button>`;
+  }
+  playerButtonsHtml += `</div>`;
+
+  const area = document.getElementById("draw-wolf-area");
+  if (!area) return;
+
+  area.innerHTML = `
+    <div class="draw-wolf-step-box">
+      <div class="draw-wolf-step-title">ステップ1：1人ずつ順番に自分の役職を確認（${playerCount}人プレイ）</div>
+      ${playerButtonsHtml}
+      <div id="draw-wolf-display" class="roulette-display">自分の番号を押して役職を確認してください</div>
+      <button type="button" class="btn-tool-sub" onclick="hideDrawWolf()">隠す（次の人へ渡す）</button>
+    </div>
+
+    <div class="draw-wolf-reveal-area">
+      <div class="draw-wolf-step-title">ステップ2：伝言が終わったら順番に答え合わせ</div>
+      <button type="button" class="btn-tool" onclick="revealDrawWolfTopic()">① 正解のお題を見る</button>
+      <div id="draw-wolf-topic-box" class="draw-wolf-result-box" style="display:none;"></div>
+
+      <button type="button" class="btn-tool-sub" style="width:100%; margin: 6px 0 0 0;" onclick="revealDrawWolfCulprit()">② 人狼の正体を見る（推理・投票のあとに押す）</button>
+      <div id="draw-wolf-culprit-box" class="draw-wolf-result-box" style="display:none;"></div>
+
+      <button type="button" class="btn-tool-sub" style="margin-top: 12px;" onclick="setupDrawWolf(${playerCount})">別のお題で新しく始める</button>
+    </div>
+  `;
+};
+
+window.revealDrawWolf = function(index) {
+  const isWolf = index === drawWolfIndex;
+  const isFirst = index === 0;
+  const isLast = index === drawWolfCount - 1;
+  const display = document.getElementById("draw-wolf-display");
+  if (!display) return;
+
+  if (isFirst) {
+    if (isWolf) {
+      display.innerText =
+        `1人目の役職：【 人狼（裏切り者） 】\nお題：「 ${drawWolfTopic} 」\n※最後の人に当てられないよう、絶妙に紛らわしい絵を描こう！`;
+    } else {
+      display.innerText =
+        `1人目の役職：【 市民 】\nお題：「 ${drawWolfTopic} 」\n※次の人に正しく伝わる絵を描こう！`;
+    }
+  } else if (isLast) {
+    display.innerText =
+      `${index + 1}人目（最後の回答者）の役職：【 市民 】\n※お題は秘密です！回ってきた伝言から元のお題を当てよう！`;
+  } else {
+    if (isWolf) {
+      display.innerText =
+        `${index + 1}人目の役職：【 人狼（裏切り者） 】\n※お題は秘密です！前の人の伝言を絶妙にねじ曲げて誤解させよう！`;
+    } else {
+      display.innerText =
+        `${index + 1}人目の役職：【 市民 】\n※お題は秘密です！前の人の伝言をそのまま正確に伝えよう！`;
+    }
+  }
+};
+
+window.hideDrawWolf = function() {
+  const display = document.getElementById("draw-wolf-display");
+  if (display) {
+    display.innerText = "隠れています（次の人に渡してください）";
+  }
+};
+
+window.revealDrawWolfTopic = function() {
+  const box = document.getElementById("draw-wolf-topic-box");
+  if (!box) return;
+  box.style.display = "block";
+  box.innerText =
+    `正解のお題は【 ${drawWolfTopic} 】でした！\n・最後の人が正解 → 市民の即勝利！\n・最後の人が不正解 → 誰が人狼か話し合って推理しよう！`;
+};
+
+window.revealDrawWolfCulprit = function() {
+  const box = document.getElementById("draw-wolf-culprit-box");
+  if (!box) return;
+  box.style.display = "block";
+  box.innerText =
+    `今回の人狼（裏切り者）は【 ${drawWolfIndex + 1}人目 】でした！\n見破れたら市民の逆転勝利、逃げ切れたら人狼の勝利です！`;
+};
+
+// ==========================================
+// 性格診断ゲーム専用ロジック（1人ずつ秘密回答→一斉発表＆レーダーチャート）
+// ==========================================
+window.initPersonalityGame = function() {
+  personalityMembers = [];
+  startNextPersonalityMember();
+};
+
+window.startNextPersonalityMember = function() {
+  currentPersStep = 0;
+  currentPersAnswers = [];
+  currentPersName = "";
+  renderPersonalityQuestionStep();
+};
+
+function renderPersonalityQuestionStep() {
+  const area = document.getElementById("pers-tool-area");
+  if (!area) return;
+
+  const memberNum = personalityMembers.length + 1;
+  const q = personalityQuestions[currentPersStep];
+
+  let doneChipsHtml = "";
+  if (personalityMembers.length > 0) {
+    const chips = personalityMembers
+      .map(m => `<span class="pers-done-chip">${m.name}（回答済）</span>`)
+      .join("");
+    doneChipsHtml = `<div class="pers-status-bar">${chips}</div>`;
+  }
+
+  const finishEarlyBtnHtml =
+    personalityMembers.length > 0 && currentPersStep === 0
+      ? `<button type="button" class="btn-tool-sub" style="margin-top: 8px;" onclick="showAllPersonalityResults()">回答済みの${personalityMembers.length}人で結果を一斉発表する</button>`
+      : "";
+
+  area.innerHTML = `
+    ${doneChipsHtml}
+    <div class="pers-name-box">
+      <label for="pers-player-name">${memberNum}人目のニックネーム（未入力でもOK）</label>
+      <input type="text" id="pers-player-name" class="pers-name-input" placeholder="例：たろう（空欄ならメンバー${memberNum}）" value="${currentPersName}">
+    </div>
+    <div class="pers-q-box">
+      <div class="pers-q-step">${memberNum}人目：質問 ${currentPersStep + 1} / 3（他の人には秘密でタップ）</div>
+      <div class="pers-q-text">${q.text}</div>
+      <button type="button" class="pers-opt-btn" onclick="answerPersonalityStep('${q.optA.code}')">${q.optA.label}</button>
+      <button type="button" class="pers-opt-btn" onclick="answerPersonalityStep('${q.optB.code}')">${q.optB.label}</button>
+    </div>
+    ${finishEarlyBtnHtml}
+  `;
+}
+
+window.answerPersonalityStep = function(choiceCode) {
+  const nameInput = document.getElementById("pers-player-name");
+  if (nameInput) {
+    currentPersName = nameInput.value.trim();
+  }
+
+  currentPersAnswers.push(choiceCode);
+  currentPersStep++;
+
+  if (currentPersStep < personalityQuestions.length) {
+    renderPersonalityQuestionStep();
+  } else {
+    const memberNum = personalityMembers.length + 1;
+    const finalName = currentPersName || `メンバー${memberNum}`;
+    const typeCode = currentPersAnswers.join("");
+
+    personalityMembers.push({
+      name: finalName,
+      q1: currentPersAnswers[0],
+      q2: currentPersAnswers[1],
+      q3: currentPersAnswers[2],
+      code: typeCode
+    });
+
+    renderPersonalityHandoff(finalName);
+  }
+};
+
+function renderPersonalityHandoff(savedName) {
+  const area = document.getElementById("pers-tool-area");
+  if (!area) return;
+
+  const totalCount = personalityMembers.length;
+
+  area.innerHTML = `
+    <div class="pers-handoff-card">
+      <p class="pers-handoff-title">${savedName}さんの回答を受け付けました！</p>
+      <p class="pers-handoff-sub">診断結果は全員の回答が終わるまで秘密です。<br>次の人にスマホを渡すか、全員終わったら発表ボタンを押してください。</p>
+    </div>
+    <button type="button" class="btn-tool" onclick="startNextPersonalityMember()">次の人にスマホを渡して回答する（${totalCount + 1}人目へ）</button>
+    <button type="button" class="btn-tool-sub" style="width: 100%; margin: 4px 0 0 0;" onclick="showAllPersonalityResults()">全員の回答完了！結果を一斉発表する（計${totalCount}人）</button>
+  `;
+}
+
+window.showAllPersonalityResults = function() {
+  const area = document.getElementById("pers-tool-area");
+  if (!area || personalityMembers.length === 0) return;
+
+  const n = personalityMembers.length;
+
+  const countP = personalityMembers.filter(m => m.q1 === "P").length;
+  const countF = personalityMembers.filter(m => m.q1 === "F").length;
+  const countI = personalityMembers.filter(m => m.q2 === "I").length;
+  const countM = personalityMembers.filter(m => m.q2 === "M").length;
+  const countO = personalityMembers.filter(m => m.q3 === "O").length;
+  const countH = personalityMembers.filter(m => m.q3 === "H").length;
+
+  const axes = [
+    { label: "計画推進力", score: Math.round(30 + (countP / n) * 70) },
+    { label: "アイデア発想力", score: Math.round(30 + (countI / n) * 70) },
+    { label: "行動・発信力", score: Math.round(30 + (countO / n) * 70) },
+    { label: "柔軟・適応力", score: Math.round(30 + (countF / n) * 70) },
+    { label: "整理・まとめ力", score: Math.round(30 + (countM / n) * 70) },
+    { label: "観察・じっくり力", score: Math.round(30 + (countH / n) * 70) }
+  ];
+
+  const maxScore = Math.max(...axes.map(a => a.score));
+  const topTraits = axes.filter(a => a.score === maxScore).map(a => `「${a.label}」`);
+  const summaryText = `このグループの最大の強みは ${topTraits.join("・")} です！お互いの得意な役割を活かしながら議論を進めてみましょう。`;
+
+  const radarSvgHtml = buildRadarChartSvg(axes);
+
+  const memberCardsHtml = personalityMembers
+    .map(m => {
+      const info = personalityTypes[m.code] || personalityTypes["PIO"];
+      return `
+        <div class="pers-member-card">
+          <div class="pers-member-header">
+            <span class="pers-member-name">${m.name}</span>
+            <span class="pers-member-badge">${m.code}型</span>
+          </div>
+          <div class="pers-member-type">${info.name}</div>
+          <p class="pers-member-desc">${info.desc}</p>
+        </div>
+      `;
+    })
+    .join("");
+
+  area.innerHTML = `
+    <div class="pers-radar-section">
+      <div class="pers-section-heading">グループ全体のバランスチャート（計${n}人）</div>
+      ${radarSvgHtml}
+      <div class="pers-team-summary">${summaryText}</div>
+    </div>
+    <div class="pers-section-heading" style="text-align: left; margin-bottom: 8px;">メンバー個々のタイプ＆トリセツ</div>
+    <div class="pers-members-list">${memberCardsHtml}</div>
+    <button type="button" class="btn-tool-sub" onclick="initPersonalityGame()">最初からやり直す</button>
+  `;
+};
+
+function buildRadarChartSvg(axes) {
+  const cx = 140;
+  const cy = 140;
+  const maxR = 82;
+  const levels = [0.33, 0.66, 1.0];
+
+  const gridPolygons = levels
+    .map(lv => {
+      const pts = axes
+        .map((_, idx) => {
+          const angle = (-90 + idx * 60) * (Math.PI / 180);
+          const x = (cx + maxR * lv * Math.cos(angle)).toFixed(1);
+          const y = (cy + maxR * lv * Math.sin(angle)).toFixed(1);
+          return `${x},${y}`;
+        })
+        .join(" ");
+      return `<polygon points="${pts}" fill="none" stroke="#CBD5E1" stroke-width="1" />`;
+    })
+    .join("");
+
+  const axisLines = axes
+    .map((_, idx) => {
+      const angle = (-90 + idx * 60) * (Math.PI / 180);
+      const x = (cx + maxR * Math.cos(angle)).toFixed(1);
+      const y = (cy + maxR * Math.sin(angle)).toFixed(1);
+      return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#CBD5E1" stroke-width="1" />`;
+    })
+    .join("");
+
+  const dataPoints = axes.map((axis, idx) => {
+    const angle = (-90 + idx * 60) * (Math.PI / 180);
+    const ratio = axis.score / 100;
+    return {
+      x: (cx + maxR * ratio * Math.cos(angle)).toFixed(1),
+      y: (cy + maxR * ratio * Math.sin(angle)).toFixed(1)
+    };
+  });
+
+  const dataPolyStr = dataPoints.map(p => `${p.x},${p.y}`).join(" ");
+  const dataDots = dataPoints
+    .map(p => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--accent)" stroke="#FFFFFF" stroke-width="1.5" />`)
+    .join("");
+
+  const labelOffsets = [
+    { dx: 0, dy: -12, anchor: "middle" },
+    { dx: 10, dy: -4, anchor: "start" },
+    { dx: 10, dy: 12, anchor: "start" },
+    { dx: 0, dy: 18, anchor: "middle" },
+    { dx: -10, dy: 12, anchor: "end" },
+    { dx: -10, dy: -4, anchor: "end" }
+  ];
+
+  const labelsHtml = axes
+    .map((axis, idx) => {
+      const angle = (-90 + idx * 60) * (Math.PI / 180);
+      const lx = (cx + maxR * Math.cos(angle) + labelOffsets[idx].dx).toFixed(1);
+      const ly = (cy + maxR * Math.sin(angle) + labelOffsets[idx].dy).toFixed(1);
+      return `<text x="${lx}" y="${ly}" text-anchor="${labelOffsets[idx].anchor}" font-size="11.5" font-weight="bold" fill="#2F333A">${axis.label}</text>`;
+    })
+    .join("");
+
+  return `
+    <svg viewBox="-35 0 350 280" class="pers-radar-svg" role="img" aria-label="グループバランスレーダーチャート">
+      ${gridPolygons}
+      ${axisLines}
+      <polygon points="${dataPolyStr}" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-width="2.5" />
+      ${dataDots}
+      ${labelsHtml}
+    </svg>
+  `;
+}
+
+// ==========================================
 // ビンゴ自己紹介用・お題一覧表示関数
-window.renderBingoList = function(shuffle) {
+// ==========================================
+window.renderBingoList = function() {
   const listArea = document.getElementById("bingo-list-area");
   if (!listArea || !currentGame.items) return;
 
-  let displayItems = currentGame.items.map((text, idx) => ({
-    num: idx + 1,
-    text: text
-  }));
-
-  if (shuffle) {
-    displayItems = displayItems.sort(() => Math.random() - 0.5);
-  }
-
-  listArea.innerHTML = displayItems
+  listArea.innerHTML = currentGame.items
     .map(
-      item => `
+      (text, idx) => `
       <div class="bingo-topic-item">
-        <span class="bingo-topic-num">${item.num}</span>
-        <span class="bingo-topic-text">${item.text}</span>
+        <span class="bingo-topic-num">${idx + 1}</span>
+        <span class="bingo-topic-text">${text}</span>
       </div>
     `
     )
     .join("");
 };
-}
 
 // 連続重複防止機能付きルーレット
 window.spinRoulette = function() {
@@ -1119,12 +1608,10 @@ window.spinRoulette = function() {
   const display = document.getElementById("roulette-result");
   display.classList.remove("pop-anim");
 
-  // 1. 未出題リストが空になったら全お題を補充する
   if (remainingRouletteItems.length === 0) {
     remainingRouletteItems = [...allItems];
   }
 
-  // 2. 直前に出たお題と連続しないように候補を絞り込む
   let candidates = remainingRouletteItems;
   if (lastRouletteItem !== null && remainingRouletteItems.length > 1) {
     candidates = remainingRouletteItems.filter(item => item !== lastRouletteItem);
@@ -1133,7 +1620,6 @@ window.spinRoulette = function() {
     candidates = remainingRouletteItems;
   }
 
-  // 3. 候補の中から最終結果を1つ決定し、未出題リストから削除する
   const finalItem = candidates[Math.floor(Math.random() * candidates.length)];
   const removeIndex = remainingRouletteItems.indexOf(finalItem);
   if (removeIndex !== -1) {
@@ -1141,7 +1627,6 @@ window.spinRoulette = function() {
   }
   lastRouletteItem = finalItem;
 
-  // 4. ルーレット回転演出のあと、確定したお題を表示する
   let count = 0;
   const interval = setInterval(() => {
     const tempItem = allItems[Math.floor(Math.random() * allItems.length)];
@@ -1161,12 +1646,10 @@ window.drawSecretItem = function() {
   const allItems = currentGame.items;
   if (!allItems || allItems.length === 0) return;
 
-  // 1. 未出題リストが空になったら全NGワードを補充する
   if (remainingSecretItems.length === 0) {
     remainingSecretItems = [...allItems];
   }
 
-  // 2. 直前に出たNGワードと連続しないように候補を絞り込む
   let candidates = remainingSecretItems;
   if (lastSecretItem !== null && remainingSecretItems.length > 1) {
     candidates = remainingSecretItems.filter(item => item !== lastSecretItem);
@@ -1175,7 +1658,6 @@ window.drawSecretItem = function() {
     candidates = remainingSecretItems;
   }
 
-  // 3. 候補の中から1つ決定し、未出題リストから削除する
   const selectedItem = candidates[Math.floor(Math.random() * candidates.length)];
   const removeIndex = remainingSecretItems.indexOf(selectedItem);
   if (removeIndex !== -1) {
@@ -1221,7 +1703,6 @@ window.setupHaaGame = function(playerCount) {
   const topic = currentGame.items[currentHaaIndex];
   const activeChoices = topic.choices.slice(0, playerCount);
 
-  // 人数分のA〜Fを重複なしでシャッフルして各自に割り当て
   haaAssignments = [...activeChoices].sort(() => Math.random() - 0.5);
 
   const listHtml = activeChoices.map(choice => `<li>${choice}</li>`).join("");
@@ -1321,6 +1802,9 @@ window.resetApp = function() {
     lastRouletteItem = null;
     remainingSecretItems = [];
     lastSecretItem = null;
+    remainingDrawTopics = [];
+    lastDrawTopic = null;
+    personalityMembers = [];
 
     const joinInput = document.getElementById("join-room-id");
     if (joinInput) joinInput.value = "";
