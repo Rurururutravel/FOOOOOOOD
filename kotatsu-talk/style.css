@@ -1036,3 +1036,57 @@ body.layout-pc .play-grid.no-tool {
   color: #374151;
   line-height: 1.75;
 }
+
+/* ==========================================
+   ビンゴ自己紹介・お題一覧表示エリア
+   ========================================== */
+.bingo-list-note {
+  font-size: 0.84rem;
+  color: #4B5563;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.bingo-topic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 4px 2px;
+  text-align: left;
+}
+
+body.layout-pc .bingo-topic-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bingo-topic-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  font-weight: bold;
+  color: #262A30;
+}
+
+.bingo-topic-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bingo-topic-text {
+  line-height: 1.4;
+}
