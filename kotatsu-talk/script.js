@@ -74,7 +74,18 @@ const games = [
       "テーマ：最近のちょっとした失敗談",
       "テーマ：実は密かに自慢できること",
       "テーマ：休日の過ごし方",
-      "テーマ：今までで一番驚いた出来事"
+      "テーマ：今までで一番驚いた出来事",
+      "テーマ：好きな食べ物・苦手な食べ物",
+      "テーマ：コンビニやカフェでよく買うもの",
+      "テーマ：料理・自炊にまつわる話",
+      "テーマ：ちょっとした癖やマイルール",
+      "テーマ：最近ハマっていること・マイブーム",
+      "テーマ：朝起きてから家を出るまでの習慣",
+      "テーマ：行ったことがある場所・旅行の思い出",
+      "テーマ：これまでの習い事や部活動の経験",
+      "テーマ：実は持っている資格・ちょっとした特技",
+      "テーマ：自分の性格や「実は〇〇な一面」",
+      "テーマ：よく見る動画やSNSのジャンル"
     ]
   },
   {
@@ -93,7 +104,29 @@ const games = [
       "NGワード：「すごい」",
       "NGワード：「マジで」",
       "NGワード：「でも」",
-      "NGワード：「大学」"
+      "NGワード：「大学」",
+      "NGワード：「なんか」",
+      "NGワード：「てか（っていうか）」",
+      "NGワード：「普通に」",
+      "NGワード：「一応」",
+      "NGワード：「結構」",
+      "NGワード：「逆に」",
+      "NGワード：「ぶっちゃけ」",
+      "NGワード：「とりあえず」",
+      "NGワード：「わかる」",
+      "NGワード：「ほんと（本当）」",
+      "NGワード：「やばい」",
+      "NGワード：「いいな」",
+      "NGワード：「絶対」",
+      "NGワード：「うそ（嘘）」",
+      "NGワード：「バイト」",
+      "NGワード：「授業」",
+      "NGワード：「課題」",
+      "NGワード：「スマホ」",
+      "NGワード：「眠い（寝る）」",
+      "NGワード：「ご飯」",
+      "NGワード：「好き」",
+      "NGワード：「昨日」"
     ]
   },
   {
@@ -110,7 +143,24 @@ const games = [
       "お題：無人島に持っていきたいもの（1:不要 〜 100:必須）",
       "お題：強そうな動物（1:最弱 〜 100:最強）",
       "お題：嬉しいプレゼント（1:微妙 〜 100:最高）",
-      "お題：言われて嬉しい褒め言葉（1:微妙 〜 100:最高）"
+      "お題：言われて嬉しい褒め言葉（1:微妙 〜 100:最高）",
+      "お題：人気のおにぎりの具（1:不人気・渋い 〜 100:王道・大人気）",
+      "お題：カレーに入っていると嬉しい具材（1:微妙・いらない 〜 100:絶対ほしい・主役）",
+      "お題：焼肉で人気のメニュー（1:控えめ・マニアック 〜 100:絶対頼む大人気）",
+      "お題：自炊で作る料理の手間・難易度（1:超カンタン 〜 100:超本格・大変）",
+      "お題：ちょっと贅沢だなと思うこと（1:日常のささやかな贅沢 〜 100:超豪華・特別な日）",
+      "お題：スマホに入っていると嬉しいアプリ（1:ほぼ使わない 〜 100:毎日絶対に開く）",
+      "お題：一人暮らし・新生活に必要なもの（1:なくても困らない 〜 100:初日から絶対必要）",
+      "お題：休日の過ごし方の充実度（1:ダラダラ・省エネ 〜 100:超アクティブ・大充実）",
+      "お題：日常の小さな幸せ・ラッキーな出来事（1:少し嬉しい 〜 100:奇跡レベルの幸運）",
+      "お題：日常のちょっとしたピンチ・焦る瞬間（1:まあ平気 〜 100:血の気が引くレベル）",
+      "お題：アルバイトや作業で「大変そう…」と思うこと（1:余裕・楽勝 〜 100:過酷・ハード）",
+      "お題：遅刻したときの言い訳（1:納得の正当理由 〜 100:苦しすぎる苦肉の策）",
+      "お題：手に入れたい特殊能力・超能力（1:地味・使い道がない 〜 100:最強・憧れる）",
+      "お題：タイムマシンで行ってみたい時代や場面（1:興味ない 〜 100:絶対行きたい）",
+      "お題：子供の頃に憧れた職業（1:現実的・地味 〜 100:花形・ヒーロー）",
+      "お題：ゾンビが溢れる世界で生き残るために必要なもの（1:役立たず 〜 100:生存必須）",
+      "お題：有名人・歴史上の人物の知名度（1:マニアック 〜 100:誰でも知ってる）"
     ]
   },
   {
@@ -119,17 +169,34 @@ const games = [
     image: "images/game-4.png",
     categories: ["know", "bond"],
     time: "10分",
-    rule: "紙に3×3のマスを描き、ルーレットで出た質問や条件を書き入れます。お互いに質問し合って当てはまる人がいたらマスを開けましょう。",
-    toolType: "roulette",
-    toolTitle: "ビンゴのマス目お題ルーレット",
+    rule: "紙に3×3のマスを描き、画面のお題一覧から「自分に当てはまる！」と思うものを各自9つ選んで好きなマスに書き入れます。順番に質問し合い、グループ内で当てはまる人がいたらそのマスを開けましょう。",
+    toolType: "list",
+    toolTitle: "あるある共感お題一覧（ここから9つ選ぼう！）",
     items: [
-      "条件：犬派より猫派だ",
-      "条件：一人暮らしをしている",
-      "条件：インドア派だ",
-      "条件：辛いものが大好き",
-      "条件：アルバイトをしている",
-      "条件：朝より夜型だ",
-      "条件：旅行が好き"
+      "アラームを5分おきに複数かけている",
+      "スマホの充電が10%以下になりがち",
+      "コンビニに行くと予定外のものを買ってしまう",
+      "寝る前にスマホを見て夜ふかししがち",
+      "テストや課題はギリギリまでやらないタイプ",
+      "実はかなり人見知りな方だ",
+      "お笑い・YouTube・動画配信をよく見る",
+      "甘いもの（スイーツ）が大好き",
+      "旅行の計画を立てるのが好き",
+      "インドア派で休日は家にいることが多い",
+      "朝より完全に夜型だ",
+      "辛いものが大好き",
+      "犬派より猫派だ",
+      "ラーメンはこってり派だ",
+      "傘を置き忘れた・なくしたことがある",
+      "「期間限定」の文字に弱い",
+      "音楽を聴きながら作業・移動することが多い",
+      "写真を撮るときついピースをしてしまう",
+      "映画やドラマを見て泣いたことがある",
+      "カフェやファミレスで長居しがち",
+      "実は方向音痴だ",
+      "1人でラーメン屋やカフェに入れる",
+      "推し（好きなアーティスト・アニメ・俳優など）がいる",
+      "笑いのツボが浅い方だ"
     ]
   },
   {
@@ -494,6 +561,10 @@ let currentTurtleIndex = 0;
 let currentHaaIndex = 0;
 let haaPlayerCount = 4;
 let haaAssignments = [];
+let remainingRouletteItems = [];
+let lastRouletteItem = null;
+let remainingSecretItems = [];
+let lastSecretItem = null;
 
 // 画面ごとのパステルカラーテーマ対応表
 const screenThemes = {
@@ -925,6 +996,11 @@ window.selectGame = function(gameId) {
   if (!selected) return;
 
   currentGame = selected;
+  remainingRouletteItems = [];
+  lastRouletteItem = null;
+  remainingSecretItems = [];
+  lastSecretItem = null;
+
   document.getElementById("play-game-title").innerText = selected.name;
   document.getElementById("play-game-rule").innerText = selected.rule;
   currentRuleText = selected.rule;
@@ -983,6 +1059,7 @@ function renderGameTool(game) {
     `;
     currentTurtleIndex = 0;
     showTurtleQuiz();
+  
   } else if (game.toolType === "haa") {
     container.innerHTML += `
       <div class="haa-setup-bar">
@@ -997,22 +1074,81 @@ function renderGameTool(game) {
     `;
     currentHaaIndex = 0;
     setupHaaGame(4);
-  }
+  } else if (game.toolType === "list") {
+    container.innerHTML += `
+      <p class="bingo-list-note">紙の3×3マスに、気になるお題（番号でもOK）を9つ書き入れよう</p>
+      <div id="bingo-list-area" class="bingo-topic-grid"></div>
+      <button type="button" class="btn-tool-sub" style="margin-top: 12px;" onclick="renderBingoList(true)">並び順をシャッフルする</button>
+    `;
+    renderBingoList(false);
+  
 }
 
+// ビンゴ自己紹介用・お題一覧表示関数
+window.renderBingoList = function(shuffle) {
+  const listArea = document.getElementById("bingo-list-area");
+  if (!listArea || !currentGame.items) return;
+
+  let displayItems = currentGame.items.map((text, idx) => ({
+    num: idx + 1,
+    text: text
+  }));
+
+  if (shuffle) {
+    displayItems = displayItems.sort(() => Math.random() - 0.5);
+  }
+
+  listArea.innerHTML = displayItems
+    .map(
+      item => `
+      <div class="bingo-topic-item">
+        <span class="bingo-topic-num">${item.num}</span>
+        <span class="bingo-topic-text">${item.text}</span>
+      </div>
+    `
+    )
+    .join("");
+};
+}
+
+// 連続重複防止機能付きルーレット
 window.spinRoulette = function() {
-  const items = currentGame.items;
+  const allItems = currentGame.items;
+  if (!allItems || allItems.length === 0) return;
+
   const display = document.getElementById("roulette-result");
   display.classList.remove("pop-anim");
 
+  // 1. 未出題リストが空になったら全お題を補充する
+  if (remainingRouletteItems.length === 0) {
+    remainingRouletteItems = [...allItems];
+  }
+
+  // 2. 直前に出たお題と連続しないように候補を絞り込む
+  let candidates = remainingRouletteItems;
+  if (lastRouletteItem !== null && remainingRouletteItems.length > 1) {
+    candidates = remainingRouletteItems.filter(item => item !== lastRouletteItem);
+  }
+  if (candidates.length === 0) {
+    candidates = remainingRouletteItems;
+  }
+
+  // 3. 候補の中から最終結果を1つ決定し、未出題リストから削除する
+  const finalItem = candidates[Math.floor(Math.random() * candidates.length)];
+  const removeIndex = remainingRouletteItems.indexOf(finalItem);
+  if (removeIndex !== -1) {
+    remainingRouletteItems.splice(removeIndex, 1);
+  }
+  lastRouletteItem = finalItem;
+
+  // 4. ルーレット回転演出のあと、確定したお題を表示する
   let count = 0;
   const interval = setInterval(() => {
-    const tempItem = items[Math.floor(Math.random() * items.length)];
+    const tempItem = allItems[Math.floor(Math.random() * allItems.length)];
     display.innerText = tempItem;
     count++;
     if (count >= 8) {
       clearInterval(interval);
-      const finalItem = items[Math.floor(Math.random() * items.length)];
       display.innerText = finalItem;
       void display.offsetWidth;
       display.classList.add("pop-anim");
@@ -1020,10 +1156,34 @@ window.spinRoulette = function() {
   }, 50);
 };
 
+// 一巡するまで重複しないNGワード配布関数
 window.drawSecretItem = function() {
-  const items = currentGame.items;
-  const randomItem = items[Math.floor(Math.random() * items.length)];
-  document.getElementById("secret-result").innerText = randomItem;
+  const allItems = currentGame.items;
+  if (!allItems || allItems.length === 0) return;
+
+  // 1. 未出題リストが空になったら全NGワードを補充する
+  if (remainingSecretItems.length === 0) {
+    remainingSecretItems = [...allItems];
+  }
+
+  // 2. 直前に出たNGワードと連続しないように候補を絞り込む
+  let candidates = remainingSecretItems;
+  if (lastSecretItem !== null && remainingSecretItems.length > 1) {
+    candidates = remainingSecretItems.filter(item => item !== lastSecretItem);
+  }
+  if (candidates.length === 0) {
+    candidates = remainingSecretItems;
+  }
+
+  // 3. 候補の中から1つ決定し、未出題リストから削除する
+  const selectedItem = candidates[Math.floor(Math.random() * candidates.length)];
+  const removeIndex = remainingSecretItems.indexOf(selectedItem);
+  if (removeIndex !== -1) {
+    remainingSecretItems.splice(removeIndex, 1);
+  }
+  lastSecretItem = selectedItem;
+
+  document.getElementById("secret-result").innerText = selectedItem;
 };
 
 window.hideSecretItem = function() {
@@ -1157,6 +1317,10 @@ window.resetApp = function() {
     currentRoomId = null;
     isHost = false;
     hasSubmitted = false;
+    remainingRouletteItems = [];
+    lastRouletteItem = null;
+    remainingSecretItems = [];
+    lastSecretItem = null;
 
     const joinInput = document.getElementById("join-room-id");
     if (joinInput) joinInput.value = "";
