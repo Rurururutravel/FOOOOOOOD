@@ -1092,6 +1092,8 @@ function applyGroupResultAndShowResult(code) {
 
   const resultImg = document.getElementById("result-mbti-illust");
   const resultFallback = document.getElementById("result-mbti-fallback");
+  resultImg.style.display = "block";
+  resultFallback.style.display = "none";
   resultFallback.innerText = `${currentResultCode}型イラスト`;
   resultImg.src = resultData.image;
 
@@ -1149,6 +1151,9 @@ window.selectGame = function(gameId) {
   currentRuleText = selected.rule;
 
   const illustImg = document.getElementById("play-game-illust");
+  const illustFallback = document.getElementById("play-game-fallback");
+  illustImg.style.display = "block";
+  illustFallback.style.display = "none";
   illustImg.src = selected.image;
 
   renderGameTool(selected);
@@ -1780,6 +1785,8 @@ window.finishGame = function() {
 
   const finishImg = document.getElementById("finish-mbti-illust");
   const finishFallback = document.getElementById("finish-mbti-fallback");
+  finishImg.style.display = "block";
+  finishFallback.style.display = "none";
   finishFallback.innerText = `${currentResultCode}型イラスト`;
   finishImg.src = resultData.image;
 
