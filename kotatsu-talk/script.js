@@ -354,57 +354,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderComments();
 
-  /* =========================================
-     6. group作成＆グループID発行モーダル
-  ========================================= */
-  const modal = document.getElementById('createModal');
-  const openBtns = document.querySelectorAll('.open-modal-btn');
-  const closeBtn = document.getElementById('closeModalBtn');
-  const generateBtn = document.getElementById('generateUrlBtn');
-  const groupInput = document.getElementById('groupNameInput');
-  const resultBox = document.getElementById('modalResult');
-  const urlDisplay = document.getElementById('generatedUrl');
-  const copyBtn = document.getElementById('copyUrlBtn');
+  const APP_URL = "https://groupwork-isd.web.app/app/";
 
-const APP_URL = "https://groupwork-isd.web.app/app/";
-
-const closeModal = () => {
-  modal.classList.remove('active');
-};
-
-openBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    window.location.href = APP_URL;
-  });
-});
-  closeBtn.addEventListener('click', closeModal);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-      closeModal();
-    }
-  });
-
-  generateBtn.addEventListener('click', () => {
-    const name = groupInput.value.trim() || 'なかよしグループ';
-    const groupId = Math.random().toString(36).substring(2, 8).toUpperCase();
-    urlDisplay.textContent = `グループID: ${groupId}（${name}）`;
-    urlDisplay.dataset.groupId = groupId;
-    resultBox.style.display = 'block';
-    copyBtn.textContent = 'グループIDをコピーする';
-  });
-
-  copyBtn.addEventListener('click', async () => {
-    const targetText = urlDisplay.dataset.groupId || urlDisplay.textContent;
-    try {
-      await navigator.clipboard.writeText(targetText);
-      copyBtn.textContent = 'コピーしました！';
-    } catch {
-      copyBtn.textContent = 'IDを選択してコピーしてください';
-    }
+  document.querySelectorAll(".open-modal-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      window.location.assign(APP_URL);
+    });
   });
 });
