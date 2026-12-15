@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>つなぐーぷ｜グループワーク支援アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="orange" class="layout-pc">
+  <div class="app-container">
+
+    <!-- 共通トップバー -->
+    <header class="top-bar">
+      <span class="app-tag">グループワーク支援アプリ</span>
+      <div class="layout-switcher" role="group" aria-label="画面表示切り替え">
+        <button type="button" id="btn-layout-mobile" class="layout-btn" onclick="setLayoutMode('mobile')">スマホ表示</button>
+        <button type="button" id="btn-layout-pc" class="layout-btn active" onclick="setLayoutMode('pc')">パソコン表示</button>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         画面1：ホーム画面（スクロールなし・ロゴ搭載）
+         ========================================== -->
+    <main id="screen-home" class="screen active">
+      <section class="hero-header">
+        <div class="pastel-accent-bar"></div>
+
+        <div class="hero-brand-row">
+          <!-- アプリロゴ：「つなぐーぷ」カスタムSVGロゴ -->
+          <h1 class="brand-logo-heading" aria-label="つなぐーぷ">
+            <svg class="brand-logo-svg" viewBox="0 0 430 92" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="tsunagroupLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6EC6E6" />
+                  <stop offset="35%" stop-color="#9CD159" />
+                  <stop offset="70%" stop-color="#EA7FA8" />
+                  <stop offset="100%" stop-color="#E67E35" />
+                </linearGradient>
+              </defs>
+
+              <!-- つながる輪のシンボルマーク -->
+              <circle cx="36" cy="44" r="21" fill="none" stroke="#6EC6E6" stroke-width="5.5" opacity="0.9" />
+              <circle cx="56" cy="44" r="21" fill="none" stroke="#E67E35" stroke-width="5.5" opacity="0.92" />
+              <circle cx="46" cy="31" r="4.5" fill="#9CD159" />
+              <circle cx="46" cy="57" r="4.5" fill="#EA7FA8" />
+
+              <!-- 文字ロゴ：「つなぐーぷ」 -->
+              <text x="92" y="59"
+                    font-family="'Hiragino Maru Gothic ProN', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif"
+                    font-size="48"
+                    font-weight="800"
+                    letter-spacing="3">
+                <tspan fill="#2B2F36">つな</tspan><tspan fill="#E67E35">ぐーぷ</tspan>
+              </text>
+
+              <!-- 下部の4色パステルコネクトライン -->
+              <path d="M 94 74 Q 254 85 414 74"
+                    fill="none"
+                    stroke="url(#tsunagroupLineGrad)"
+                    stroke-width="4.5"
+                    stroke-linecap="round" />
+            </svg>
+          </h1>
+
+          <!-- ロゴ下のサブタイトル（タグライン） -->
+          <p class="catchcopy">
+            <span class="catchcopy-text">グループの現在地を診断して、<br class="mobile-only-br">最適なアイスブレイクを見つけよう</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- スマホ表示用：ホスト / 参加者 切り替えタブ -->
+      <div class="home-mobile-tabs" role="tablist" aria-label="役割切り替え">
+        <button type="button" id="tab-home-host" class="home-tab-btn active" onclick="switchHomeTab('host')">進行役（ルーム作成）</button>
+        <button type="button" id="tab-home-guest" class="home-tab-btn" onclick="switchHomeTab('guest')">メンバー（ルーム入室）</button>
+      </div>
+
+      <!-- ホスト作成・参加者入室カード -->
+      <section class="home-grid">
+        <!-- 左カード：ホスト -->
+        <div id="card-home-host" class="room-card active-tab-card">
+          <span class="card-role-label">進行役の方</span>
+          <h3>ホストとしてルームを作成</h3>
+          <p class="card-desc">代表者1名がルームを作成し、表示されるルームIDをメンバーに共有してください。</p>
+
+          <div class="form-row">
+            <div class="form-group" style="flex: 1.4;">
+              <label for="room-name">ルーム名</label>
+              <input type="text" id="room-name" placeholder="例：Aチーム">
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label for="member-count">参加人数（ホスト含む）</label>
+              <input type="number" id="member-count" min="1" max="20" value="4">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="question-count-select">事前診断の質問数</label>
+            <select id="question-count-select" class="custom-select">
+              <option value="3">3問（サクッと約30秒）</option>
+              <option value="5" selected>5問（標準・おすすめ）</option>
+              <option value="10">10問（じっくり詳しく診断）</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="createRoom()">ルームを作成する</button>
+        </div>
+
+        <!-- 右カード：参加者 -->
+        <div id="card-home-guest" class="room-card">
+          <span class="card-role-label">メンバーの方</span>
+          <h3>参加者としてルームに入室</h3>
+          <p class="card-desc">ホストの画面に表示されている4桁のルームIDを入力してください。</p>
+
+          <div class="form-group">
+            <label for="join-room-id">ルームID（4桁）</label>
+            <input type="text" id="join-room-id" class="room-id-input" maxlength="4" placeholder="例：A1B2">
+          </div>
+
+          <button type="button" class="btn-primary" onclick="joinRoom()">ルームに入室する</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==========================================
+         画面2：待機画面
+         ========================================== -->
+    <section id="screen-wait" class="screen">
+      <span id="wait-step-badge" class="step-badge">ステップ 1 / メンバーの入室待ち</span>
+      <p id="wait-room-name" class="room-sub-title">ルーム：Aチーム</p>
+      <h2 id="wait-heading">メンバーの入室を待っています</h2>
+
+      <div id="wait-room-id-container" class="room-id-box">
+        <p class="room-id-label">メンバーに共有するルームID</p>
+        <div id="display-room-id" class="room-id-tag">----</div>
+      </div>
+
+      <p id="wait-description" class="wait-desc">
+        全員がルームIDを入力するまで、この画面のままお待ちください。<br>
+        全員の入室が完了すると、自動的に質問画面へ切り替わります。
+      </p>
+
+      <div id="counter-text" class="counter-box">入室状況：1人 / 4人 が入室済み</div>
+
+      <div id="host-wait-controls" class="wait-controls" style="display: none;">
+        <button type="button" id="btn-force-start-quiz" class="btn-secondary" onclick="forceStartQuiz()">現在のメンバーだけで質問へ進む</button>
+        <button type="button" id="btn-force-finish-quiz" class="btn-secondary" style="display: none;" onclick="forceFinishDiagnosis()">回答済みのメンバーだけで結果を見る</button>
+      </div>
+
+      <button type="button" class="btn-back-link" onclick="resetApp()">トップ画面に戻る</button>
+    </section>
+
+    <!-- ==========================================
+         画面3：事前質問画面
+         ========================================== -->
+    <section id="screen-quiz" class="screen">
+      <span id="quiz-progress" class="step-badge">質問 1 / 5</span>
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+
+      <div class="quiz-card">
+        <h2 id="quiz-question">質問文がここに表示されます</h2>
+        <p class="note">直感で一番近いものを選んでください（他のメンバーには見えません）</p>
+
+        <div class="choice-list">
+          <button type="button" class="btn-choice" onclick="answerQuiz(1)">とても当てはまる</button>
+          <button type="button" class="btn-choice" onclick="answerQuiz(2)">やや当てはまる</button>
+          <button type="button" class="btn-choice" onclick="answerQuiz(3)">あまり当てはまらない</button>
+          <button type="button" class="btn-choice" onclick="answerQuiz(4)">まったく当てはまらない</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         画面4-A：参加者完了画面
+         ========================================== -->
+    <section id="screen-guest-done" class="screen">
+      <span class="step-badge">回答完了</span>
+      <h2>ご協力ありがとうございました！</h2>
+
+      <div class="guest-done-card">
+        <p class="guest-done-lead">グループ全体の診断結果がホストの画面に表示されました。</p>
+        <p class="guest-done-sub">
+          ここからは進行役（ホスト）の画面を一緒に見ながら、<br>
+          グループタイプとおすすめのアイスブレイクを確認しましょう！
+        </p>
+      </div>
+
+      <button type="button" class="btn-secondary" onclick="resetApp()">トップ画面に戻る</button>
+    </section>
+
+    <!-- ==========================================
+         画面4-B：診断結果画面（ホストのみ）
+         ========================================== -->
+    <section id="screen-result" class="screen">
+      <span class="step-badge">グループ診断結果</span>
+      <h2>あなたたちのグループタイプは…</h2>
+
+      <div class="result-card">
+        <div class="result-visual-col">
+          <span class="result-ribbon">GROUP TYPE</span>
+          <div id="result-code" class="mbti-code">FQP 型</div>
+          <div class="mbti-illust-box">
+            <img id="result-mbti-illust" class="mbti-custom-illust" alt="タイプイラスト"
+                 onerror="this.style.display='none'; document.getElementById('result-mbti-fallback').style.display='flex';">
+            <div id="result-mbti-fallback" class="mbti-fallback-box" style="display: none;">イラスト</div>
+          </div>
+          <h3 id="result-name">まだ見ぬ原石たちの集い</h3>
+        </div>
+
+        <div class="result-detail">
+          <h4>グループの特徴</h4>
+          <p id="result-feature"></p>
+          <h4>アイスブレイクのアドバイス</h4>
+          <p id="result-advice"></p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="goToGamesFromResult()">おすすめのゲームを見る</button>
+    </section>
+
+    <!-- ==========================================
+         画面5：ゲーム提案画面（ホストのみ）
+         ========================================== -->
+    <section id="screen-games" class="screen">
+      <span class="step-badge">おすすめアイスブレイク</span>
+      <h2 id="recommended-purpose">1. メンバーについて知りたい</h2>
+      <p class="sub-text">今のグループにぴったりのゲームを3つ厳選しました</p>
+
+      <div id="game-cards-container" class="card-list"></div>
+
+      <div class="action-footer">
+        <button type="button" class="btn-secondary" onclick="renderSuggestedGames()">別の3つを提案してもらう</button>
+        <button type="button" class="btn-back-link" onclick="showScreen('screen-result')">診断結果に戻る</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         画面6：ゲームプレイ画面（ホストのみ）
+         ========================================== -->
+    <section id="screen-play" class="screen">
+      <span class="step-badge">アイスブレイク実践中</span>
+      <h2 id="play-game-title" class="play-title">ゲーム名</h2>
+
+      <div id="play-layout-grid" class="play-grid has-tool">
+        <div class="play-left-col">
+          <div class="play-illust-area">
+            <img id="play-game-illust" class="play-custom-illust" alt="ゲームイメージ"
+                 onerror="this.style.display='none'; document.getElementById('play-game-fallback').style.display='flex';">
+            <div id="play-game-fallback" class="play-fallback-box" style="display: none;">みんなで楽しく遊ぼう！</div>
+          </div>
+
+          <div class="rule-box">
+            <h4>ルール説明</h4>
+            <p id="play-game-rule"></p>
+            <button type="button" class="btn-voice-mini" onclick="speakRule()">ルールを音声で読み上げる</button>
+          </div>
+        </div>
+
+        <div id="tool-container" class="tool-box"></div>
+      </div>
+
+      <div class="play-footer">
+        <button type="button" class="btn-primary" onclick="finishGame()">アイスブレイクを完了する</button>
+        <button type="button" class="btn-back-link" onclick="showScreen('screen-games')">別のゲームを選び直す</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         画面7：アイスブレイク完了画面（ホストのみ）
+         ========================================== -->
+    <section id="screen-finish" class="screen">
+      <span class="step-badge">お疲れさまでした！</span>
+      <h2>アイスブレイク完了！</h2>
+
+      <div class="finish-card">
+        <div id="finish-type-name" class="finish-type-badge">FQP型：まだ見ぬ原石たちの集い</div>
+        <div class="finish-illust-box">
+          <img id="finish-mbti-illust" class="mbti-custom-illust" alt="タイプイラスト"
+               onerror="this.style.display='none'; document.getElementById('finish-mbti-fallback').style.display='flex';">
+          <div id="finish-mbti-fallback" class="mbti-fallback-box" style="display: none;">イラスト</div>
+        </div>
+        <p class="finish-message">
+          場の空気もすっかり温まりましたね！<br>
+          この調子で、ぜひ本題のグループワークも楽しく進めてください。
+        </p>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="resetApp()">トップ画面に戻る</button>
+    </section>
+
+  </div>
+
+  <!-- スマホ表示時のホーム画面タブ切り替え用補助スクリプト -->
+  <script>
+    window.switchHomeTab = function(target) {
+      const hostCard = document.getElementById("card-home-host");
+      const guestCard = document.getElementById("card-home-guest");
+      const hostTab = document.getElementById("tab-home-host");
+      const guestTab = document.getElementById("tab-home-guest");
+      if (!hostCard || !guestCard || !hostTab || !guestTab) return;
+
+      const isHostTab = target === "host";
+      hostCard.classList.toggle("active-tab-card", isHostTab);
+      guestCard.classList.toggle("active-tab-card", !isHostTab);
+      hostTab.classList.toggle("active", isHostTab);
+      guestTab.classList.toggle("active", !isHostTab);
+    };
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
